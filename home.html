@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NokosWA Premium - Layanan Cepat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-main: #1c1e21;
+            --text-muted: #555b63;
+            --wa-green: #25D366;
+            --wa-dark: #128C7E;
+            --gold-light: #F9D423;
+            --gold-dark: #b8860b;
+            --qris-red: #ED0226;
+        }
+
+        /* Teks Diperkecil & Reset Dasar */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { font-size: 13px; } 
+        body { background-color: #f0f4f8; color: var(--text-main); line-height: 1.5; }
+
+        /* Header / Navigasi */
+        header {
+            padding: 15px; display: flex; justify-content: space-between; align-items: center;
+            background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.2rem; font-weight: 800; color: var(--wa-dark); }
+        .logo span { color: var(--text-main); }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .saldo-box { background: #f8f9fa; border: 1px solid #ddd; padding: 5px 12px; border-radius: 20px; font-weight: 700; }
+        .saldo-box span { color: var(--wa-dark); }
+        
+        button { cursor: pointer; outline: none; border: none; font-family: 'Poppins', sans-serif; }
+        .btn-topup { background: var(--wa-green); color: white; padding: 5px 15px; border-radius: 15px; font-weight: 600; }
+
+        /* Hero Banner */
+        .hero { max-width: 900px; margin: 20px auto; background: #075E54; border-radius: 16px; padding: 2rem 1.5rem; text-align: center; color: white; width: 92%; }
+        .hero h1 { font-size: 1.6rem; margin-bottom: 8px; }
+        .hero p { font-size: 0.9rem; opacity: 0.9; }
+
+        /* Container Produk */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 15px 40px; }
+        .section-title { text-align: center; font-size: 1.4rem; font-weight: 800; margin: 25px 0 20px; border-bottom: 3px solid var(--wa-green); display: inline-block; padding-bottom: 5px; }
+        
+        .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+
+        /* Desain Kartu Produk */
+        .card { background: #ffffff; border-radius: 12px; padding: 20px 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); width: 100%; max-width: 300px; position: relative; border: 1px solid #eee; }
+        .card.vip { border: 2px solid var(--wa-green); }
+        .card.vvip { border: 2px solid var(--gold-light); }
+        
+        .badge { position: absolute; top: 10px; right: -25px; background: var(--gold-light); color: #000; padding: 3px 30px; font-size: 0.7rem; font-weight: 800; transform: rotate(45deg); }
+        .tag { font-size: 0.75rem; color: var(--wa-dark); background: #e8f5e9; padding: 4px 10px; border-radius: 20px; font-weight: 600; display: inline-block; margin-bottom: 10px; }
+        .icon { font-size: 2.5rem; margin-bottom: 8px; display: inline-block; }
+        .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .price { font-size: 1.4rem; font-weight: 800; color: var(--wa-dark); margin-bottom: 10px; }
+        .vvip .price { color: var(--gold-dark); }
+        .desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; min-height: 55px; }
+
+        .btn-buy { display: block; width: 100%; padding: 12px; background: var(--wa-green); color: white; border-radius: 20px; font-weight: 700; font-size: 0.95rem; }
+        .btn-buy.gold { background: var(--gold-dark); color: #fff; }
+
+        /* Tabel Riwayat Dummy */
+        .dummy-container { max-width: 700px; margin: 0 auto 30px; background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); width: 92%; }
+        .dummy-title { font-weight: 700; font-size: 1rem; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 10px; color: var(--wa-dark); }
+        .trx-list { display: flex; flex-direction: column; gap: 8px; }
+        .trx-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; background: #f8f9fa; border-radius: 6px; font-size: 0.85rem; }
+        .trx-user { font-weight: 600; }
+        .trx-status { background: #d4edda; color: #155724; padding: 3px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 700; }
+
+        /* --- MODAL (POPUP DIJAMIN MUNCUL) --- */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); align-items: center; justify-content: center; padding: 15px; }
+        .modal-content { background-color: #fff; padding: 25px; border-radius: 12px; width: 100%; max-width: 350px; position: relative; }
+        .close-btn { position: absolute; top: 10px; right: 15px; color: #555; font-size: 24px; font-weight: bold; cursor: pointer; }
+        .modal-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 15px; text-align: center; }
+        
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; background: #fff; }
+        
+        .qris-container { text-align: center; margin-bottom: 15px; display: none; }
+        .qris-image { width: 100%; max-width: 250px; margin: 0 auto 10px; border: 1px solid #eee; border-radius: 8px; overflow: hidden; }
+        .qris-image img { width: 100%; display: block; }
+        
+        .success-box { display: none; text-align: center; padding: 15px; background: #e8f5e9; border: 1px solid var(--wa-green); border-radius: 8px; margin-top: 15px; }
+
+        footer { text-align: center; padding: 20px; background: #fff; border-top: 1px solid #eee; width: 100%; }
+        .snk-box { text-align: left; font-size: 0.75rem; color: var(--text-muted); padding: 10px; background: #f8f9fa; border-radius: 8px; margin-bottom: 15px; }
+
+        /* HP Layout Update */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; text-align: center; }
+            .header-right { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">💬 NokosWA <span>Premium</span></div>
+        <div class="header-right">
+            <div class="saldo-box">
+                Saldo: <span id="displaySaldo">Rp 0</span>
+            </div>
+            <button class="btn-topup" type="button" onclick="bukaModalDeposit()">+ Deposit</button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Beli Nokos Instan & Otomatis</h1>
+        <p>Deposit saldo via QRIS sekarang, beli nomor WhatsApp Reguler maupun VVIP tanpa perlu transfer berulang kali.</p>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Pilihan Layanan</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <div class="icon">🌍</div>
+                <h3>WhatsApp Reguler</h3>
+                <div class="tag">Banyak Pilihan Negara</div>
+                <div class="price">Mulai Rp 2.000</div>
+                <div class="desc">Sangat cocok untuk pembuatan akun WhatsApp biasa baru dengan cepat.</div>
+                <button class="btn-buy" type="button" onclick="bukaModalPilih()">Beli Pakai Saldo</button>
+            </div>
+
+            <div class="card vip">
+                <div class="icon">⚙️</div>
+                <h3>WhatsApp Meta</h3>
+                <div class="tag">Tier 1 Anti-Banned</div>
+                <div class="price">Rp 60.000</div>
+                <div class="desc">Dikhususkan untuk integrasi WhatsApp Business API dan verifikasi Meta.</div>
+                <button class="btn-buy" type="button" onclick="prosesBeliLangsung('Nokos WhatsApp Meta', 60000)">Beli Pakai Saldo</button>
+            </div>
+
+            <div class="card vvip">
+                <div class="badge">VVIP</div>
+                <div class="icon">☑️</div>
+                <h3>WA Centang Biru</h3>
+                <div class="tag">Jalur Khusus</div>
+                <div class="price">Rp 500.000</div>
+                <div class="desc">Nomor otoritas tertinggi untuk pendaftaran WhatsApp Centang Biru Resmi.</div>
+                <button class="btn-buy gold" type="button" onclick="prosesBeliLangsung('Nokos WA Centang Biru', 500000)">Beli Pakai Saldo</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="dummy-container">
+        <div class="dummy-title">Riwayat Transaksi Terakhir</div>
+        <div class="trx-list">
+            <div class="trx-item">
+                <div>
+                    <div class="trx-user">0812-****-4451</div>
+                    <div style="color: #666; font-size: 0.8rem;">Nokos Indonesia (+62)</div>
+                </div>
+                <div class="trx-status">Sukses</div>
+            </div>
+            <div class="trx-item">
+                <div>
+                    <div class="trx-user">0857-****-9920</div>
+                    <div style="color: #666; font-size: 0.8rem;">WhatsApp Meta (VIP)</div>
+                </div>
+                <div class="trx-status">Sukses</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="snk-box">
+            <strong>Ketentuan:</strong><br>
+            1. Saldo dikembalikan jika OTP tidak masuk dalam 10 menit.<br>
+            2. Kami dibebaskan dari tuntutan hukum jika pembeli menyalahgunakan nomor untuk tindakan ilegal.
+        </div>
+        <p><strong>NokosWA Premium &copy; 2026</strong></p>
+        <p style="font-size: 0.8rem;">Jasa Layanan Bogor, Jawa Barat</p>
+    </footer>
+
+    <div id="modalDeposit" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupSemua()">&times;</span>
+            <h3 class="modal-title">Deposit Saldo</h3>
+            
+            <div id="stepInputDeposit">
+                <div class="form-group">
+                    <label>Masukkan Nominal (Min. 10000):</label>
+                    <input type="number" id="inputNominal" placeholder="Contoh: 50000">
+                </div>
+                <button class="btn-buy" type="button" onclick="lanjutQris()">Lanjut Pembayaran</button>
+            </div>
+
+            <div id="stepQrisDeposit" class="qris-container">
+                <div style="font-weight:bold;">Jasa Layanan Bogor</div>
+                <div style="font-size:0.8rem; margin-bottom:10px;">NMID: ID1026534044569</div>
+                <div class="qris-image">
+                    <img src="qris.jpg" alt="QRIS">
+                </div>
+                <p style="margin: 10px 0;">Total Transfer: <br><span id="textTotalDeposit" style="color: red; font-size: 1.2rem; font-weight: bold;">Rp 0</span></p>
+                <button class="btn-buy" type="button" onclick="konfirmasiWA()">Konfirmasi Pembayaran</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPilih" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupSemua()">&times;</span>
+            <h3 class="modal-title">Pilih Negara</h3>
+            <div class="form-group">
+                <select id="pilihanNegara">
+                    <option value="5000" data-nama="Nokos ID (+62)">🇮🇩 Indonesia (+62) - Rp 5.000</option>
+                    <option value="4000" data-nama="Nokos ML (+223)">🇲🇱 Mali (+223) - Rp 4.000</option>
+                    <option value="5000" data-nama="Nokos GH (+233)">🇬🇭 Ghana (+233) - Rp 5.000</option>
+                    <option value="5000" data-nama="Nokos BJ (+229)">🇧🇯 Benin (+229) - Rp 5.000</option>
+                    <option value="5000" data-nama="Nokos BI (+257)">🇧🇮 Burundi (+257) - Rp 5.000</option>
+                    <option value="2000" data-nama="Nokos RU (+7)">🇷🇺 Rusia (+7) - Rp 2.000</option>
+                </select>
+            </div>
+            <button class="btn-buy" type="button" onclick="lanjutBeliReguler()">Lanjut</button>
+        </div>
+    </div>
+
+    <div id="modalCheckout" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-btn" onclick="tutupSemua()">&times;</span>
+            <h3 class="modal-title">Konfirmasi</h3>
+            
+            <div id="areaKonfirmasi">
+                <p id="namaProdukCheckout">Produk</p>
+                <p style="font-size: 1.3rem; font-weight: bold; margin-bottom: 15px; color: var(--wa-dark);" id="hargaCheckout">Rp 0</p>
+                <button class="btn-buy" type="button" onclick="eksekusiBeli()">Potong Saldo</button>
+            </div>
+
+            <div id="areaSukses" class="success-box">
+                <p style="font-weight: bold;">Berhasil!</p>
+                <p style="font-size: 0.8rem;">Nomor WhatsApp Anda:</p>
+                <div style="font-size: 1.2rem; font-weight: bold; color: var(--wa-dark); margin: 5px 0;" id="nomorDidapat">+62 812-XXXX</div>
+                <p style="font-size: 0.75rem;">Menunggu OTP...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gunakan VAR agar didukung oleh semua jenis peramban HP
+        var saldoUser = 0;
+        var itemDibeli = ""; 
+        var hargaDibeli = 0; 
+        var nominalDeposit = 0;
+
+        // Cek LocalStorage dengan aman
+        try {
+            if(window.localStorage && localStorage.getItem('nokos_saldo_baru')) {
+                saldoUser = parseInt(localStorage.getItem('nokos_saldo_baru'));
+            }
+        } catch(e) {}
+
+        function simpanSaldo() {
+            try {
+                if(window.localStorage) {
+                    localStorage.setItem('nokos_saldo_baru', saldoUser);
+                }
+            } catch(e) {}
+        }
+
+        function updateTampilan() {
+            document.getElementById('displaySaldo').innerText = "Rp " + saldoUser.toLocaleString('id-ID');
+        }
+        updateTampilan();
+
+        function tutupSemua() {
+            document.getElementById("modalDeposit").style.display = "none";
+            document.getElementById("modalPilih").style.display = "none";
+            document.getElementById("modalCheckout").style.display = "none";
+            document.getElementById("areaKonfirmasi").style.display = "block";
+            document.getElementById("areaSukses").style.display = "none";
+        }
+
+        function bukaModalDeposit() {
+            tutupSemua();
+            document.getElementById("stepInputDeposit").style.display = "block";
+            document.getElementById("stepQrisDeposit").style.display = "none";
+            document.getElementById("inputNominal").value = "";
+            document.getElementById("modalDeposit").style.display = "flex";
+        }
+
+        function lanjutQris() {
+            var inputNominal = document.getElementById("inputNominal").value;
+            if(!inputNominal || parseInt(inputNominal) < 10000) {
+                alert("Minimal deposit Rp 10.000");
+                return;
+            }
+            nominalDeposit = parseInt(inputNominal);
+            document.getElementById("textTotalDeposit").innerText = "Rp " + nominalDeposit.toLocaleString('id-ID');
+            document.getElementById("stepInputDeposit").style.display = "none";
+            document.getElementById("stepQrisDeposit").style.display = "block";
+        }
+
+        function konfirmasiWA() {
+            var nomorAdmin = "6281212345678"; 
+            var nominalRp = "Rp " + nominalDeposit.toLocaleString('id-ID');
+            var teks = "Halo Admin Jasa Layanan Bogor, konfirmasi Deposit.%0A%0ATotal: " + nominalRp;
+            
+            // Tambah Saldo Simulasi
+            saldoUser += nominalDeposit;
+            simpanSaldo();
+            updateTampilan();
+            tutupSemua();
+
+            // Menggunakan location.href agar dijamin terbuka di HP
+            window.location.href = "https://wa.me/" + nomorAdmin + "?text=" + teks;
+        }
+
+        function bukaModalPilih() {
+            tutupSemua();
+            document.getElementById("modalPilih").style.display = "flex";
+        }
+
+        function lanjutBeliReguler() {
+            var select = document.getElementById("pilihanNegara");
+            var opsi = select.options[select.selectedIndex];
+            prosesBeliLangsung(opsi.getAttribute("data-nama"), parseInt(opsi.value));
+            document.getElementById("modalPilih").style.display = "none";
+        }
+
+        function prosesBeliLangsung(nama, harga) {
+            tutupSemua();
+            itemDibeli = nama; 
+            hargaDibeli = harga;
+            document.getElementById("namaProdukCheckout").innerText = nama;
+            document.getElementById("hargaCheckout").innerText = "Rp " + harga.toLocaleString('id-ID');
+            document.getElementById("modalCheckout").style.display = "flex";
+        }
+
+        function eksekusiBeli() {
+            if(saldoUser >= hargaDibeli) {
+                saldoUser -= hargaDibeli;
+                simpanSaldo();
+                updateTampilan();
+                
+                var nomorAcak = Math.floor(Math.random() * 90000000) + 10000000;
+                document.getElementById("nomorDidapat").innerText = "+62 8" + nomorAcak;
+                
+                document.getElementById("areaKonfirmasi").style.display = "none";
+                document.getElementById("areaSukses").style.display = "block";
+            } else {
+                alert("Saldo tidak cukup! Silakan Deposit.");
+                bukaModalDeposit();
+            }
+        }
+  // ... (kode Anda yang lama di atas)
+
+// Tempelkan kodingan stok di sini (di baris 354)
+var stokNokos = JSON.parse(localStorage.getItem('database_stok_nokos')) || {};
+
+function updateStok(negara) {
+    var inputTeks = prompt("Masukkan nomor untuk " + negara + " (pisahkan koma):");
+    if (!inputTeks) return;
+    stokNokos[negara] = inputTeks.split(/[\n,]+/).map(item => item.trim());
+    localStorage.setItem('database_stok_nokos', JSON.stringify(stokNokos));
+    alert("Stok diperbarui!");
+}
+    </script>
+    <div style="text-align: center; padding: 20px;">
+    <button onclick="updateStok('Nokos ID (+62)')" style="background: white; color: white; border: none; font-size: 0.1rem;">...</button>
+    <button onclick="updateStok('Nokos ML (+223)')" style="background: white; color: white; border: none; font-size: 0.1rem;">...</button>
+    <button onclick="updateStok('Nokos BI (+257)')" style="background: white; color: white; border: none; font-size: 0.1rem;">...</button>
+    <button onclick="updateStok('Nokos BJ (+229)')" style="background: white; color: white; border: none; font-size: 0.1rem;">...</button>
+
+</div>
+
+</body>
+</html>
